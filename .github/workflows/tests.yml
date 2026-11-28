@@ -13,5 +13,7 @@ jobs:
           miniforge-version: latest
           environment-file: environment.yml
           activate-environment: sp3lls-env
+      - name: Disable Rich colors in test output
+        run: echo "NO_COLOR=1" >> "$GITHUB_ENV"
       - run: python -m pip check
       - run: python -m unittest discover -s tests -v
