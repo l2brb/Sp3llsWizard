@@ -53,8 +53,8 @@ I seguenti file/cartelle sono conservati nel branch dev:
 Sono stati confrontati i blob dei 60 file rimossi con il contenuto di dev prima
 della rimozione: nessuno conteneva modifiche locali da perdere.
 La CLI stabile ha solo `declare-synth` ed `export-wn`, senza dipendenza da
-PM4Py o dal conformance checker. Il vecchio ambiente completo è conservato in
-`evaluation/environment.yml`; quello alla radice serve il solo nucleo.
+PM4Py o dal conformance checker. Il file `environment.yml` alla radice
+definisce l'ambiente condiviso per la CLI, i test e gli esperimenti.
 
 I materiali sperimentali del paper in `evaluation/` sono preservati. Gli 11
 file `.DS_Store`/`.pyc` sono stati rimossi dall'indice, mantenendo le copie locali.
@@ -84,9 +84,9 @@ log di attività resta un problema separato, da sviluppare su dev.
 
 ## Verifiche eseguite
 
-La suite passa sia nell’ambiente Conda esistente sia in una `.venv` pulita
-con Python 3.13 e le dipendenze di `requirements.txt`; `pip check` non rileva
-incompatibilità. Il workflow CI è configurato per Python 3.11, 3.12 e 3.13, su push e pull request.
+Durante la revisione, la suite è passata nell’ambiente Conda e in una `.venv`
+pulita con Python 3.13. Il workflow CI attuale usa l'ambiente condiviso con
+Python 3.11 per eseguire `pip check` e la suite su push e pull request.
 
 - 23 test unittest, compresi parser, CLI JSON/CSV/export, errori d'ingresso,
   invarianza ai nomi/metadati e non mutazione dell'input.
