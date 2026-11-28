@@ -30,9 +30,9 @@ silent (tau) transitions.
 
 ## Quickstart
 
-Install Conda to create the `sp3lls-env` environment. The root
-[`environment.yml`](environment.yml) defines Python 3.11 and the dependencies
-for the translator, tests, and evaluation scripts.
+Install Conda, then clone the repository and create the shared environment.
+The root [`environment.yml`](environment.yml) defines Python 3.11 and the
+dependencies for the translator, tests, and evaluation scripts.
 
 ```bash
 git clone https://github.com/l2brb/Sp3llsWizard.git
@@ -44,20 +44,22 @@ python main.py declare-synth --pnml-file examples/sequence.pnml --output-path ou
 python main.py export-wn --pnml-file examples/sequence.pnml --output-path output/net.json
 ```
 
-If you already have `sp3lls-env`, update it in place from the repository root:
+If you already have the repository and `sp3lls-env`, update the environment
+from the repository root:
 
 ```bash
 conda env update -n sp3lls-env -f environment.yml
 conda activate sp3lls-env
 ```
 
-`examples/sequence.pnml` has two transitions named `Approve`, with distinct IDs
-`t1` and `t2`. The default label output has alphabet `["Approve"]`. With
-`--symbols ids`, the alphabet is `["t1", "t2"]` and the only complete run is
-`["t1", "t2"]`. JSON contains `name`, `tasks`,
-`constraints` and `transitionsMap`. `--output-format csv` retains the legacy
-two-column model-summary export, including the mapping; JSON is the
-specification format.
+`examples/sequence.pnml` contains two sequential transitions both named
+`Approve`, with distinct IDs `t1` and `t2`. By default, the specification uses
+the label alphabet `["Approve"]`. Pass `--symbols ids` to keep `["t1", "t2"]`
+as the alphabet, where the example's complete run is `["t1", "t2"]`.
+
+JSON is the specification format and contains `name`, `tasks`, `constraints`,
+and `transitionsMap`. `--output-format csv` produces the legacy two-column
+model summary and includes the transition mapping.
 
 ### Choose transition IDs or labels
 
