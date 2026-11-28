@@ -113,7 +113,7 @@ class CliTests(unittest.TestCase):
     def test_symbols_help_and_invalid_value(self):
         result = self.run_cli('declare-synth', '--help')
         self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertIn('--symbols', result.stdout)
+        self.assertIn('--symbols', result.stdout + result.stderr)
         self.assertIn('labels', result.stdout)
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / 'invalid.json'

@@ -14,7 +14,10 @@ from src.declare_translator.output import format_specification
 from src.utils.petri_parser import parse_wn_from_pnml
 
 console = Console()
-app = typer.Typer(help="Synthesize DECLARE over transition IDs and export IDs or labels.")
+app = typer.Typer(
+    help="Synthesize DECLARE over transition IDs and export IDs or labels.",
+    rich_markup_mode=None,
+)
 
 
 class OutputFormat(str, Enum):
